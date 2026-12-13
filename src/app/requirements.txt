@@ -1,0 +1,12 @@
+streamlit
+# pinned: newer SDK releases changed APIs this app relies on (CreateResponse, list task params)
+databricks-sdk==0.122.0
+# used by the "Preview Atlan tables" feature (pyiceberg needs pyarrow).
+# Pinned to the exact stack the sync job runs on (verified working):
+# - pyarrow 21.0.0: pyarrow >= 22 requires NumPy >= 2 at runtime, but the app
+#   image ships NumPy 1.26.4 (upgrading NumPy risks breaking the image's
+#   pandas/streamlit ABI).
+# - pyiceberg 0.11.1: matches the sync notebook environment.
+pyiceberg[pyarrow]==0.11.1
+pyarrow==21.0.0
+requests

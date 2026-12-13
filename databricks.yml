@@ -1,0 +1,22 @@
+bundle:
+  name: atlan-sync-embedded
+
+include:
+  - resources/*.yml
+
+targets:
+  # Development: app name is namespaced per deploying user so multiple
+  # people can deploy their own copy to the same workspace.
+  dev:
+    default: true
+    mode: development
+
+  # Production: stable app name, not tied to whoever deploys.
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    resources:
+      apps:
+        atlan_sync:
+          name: atlan-sync-embedded

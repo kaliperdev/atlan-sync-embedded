@@ -1,0 +1,4 @@
+command: ["streamlit", "run", "app.py"]
+health_check:
+  path: /_stcore/health
+  timeout_seconds: 120

@@ -1,0 +1,8 @@
+resources:
+  apps:
+    atlan_sync:
+      # Dev name is namespaced per deploying user (app names are
+      # workspace-global; the prod target pins the stable name instead).
+      name: atlan-sync-${workspace.current_user.domain_friendly_name}
+      description: 'Atlan Lakehouse → Databricks Sync (embedded-code app)'
+      source_code_path: ../src/app
